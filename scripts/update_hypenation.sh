@@ -19,6 +19,7 @@ process() {
 process en
 process fr
 process de
+process el
 process es
 process ru
 process it

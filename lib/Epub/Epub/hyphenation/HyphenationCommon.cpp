@@ -38,11 +38,41 @@ uint32_t toLowerCyrillicImpl(const uint32_t cp) {
   return cp;
 }
 
+// Convert Greek uppercase letters to lowercase.
+uint32_t toLowerGreekImpl(const uint32_t cp) {
+  if (cp >= 0x0391 && cp <= 0x03AB && cp != 0x03A2) {
+    return cp + 0x20;
+  }
+
+  switch (cp) {
+    case 0x0386:
+      return 0x03AC;
+    case 0x0388:
+      return 0x03AD;
+    case 0x0389:
+      return 0x03AE;
+    case 0x038A:
+      return 0x03AF;
+    case 0x038C:
+      return 0x03CC;
+    case 0x038E:
+      return 0x03CD;
+    case 0x038F:
+      return 0x03CE;
+    case 0x03C2:  // final sigma
+      return 0x03C3;
+    default:
+      return cp;
+  }
+}
+
 }  // namespace
 
 uint32_t toLowerLatin(const uint32_t cp) { return toLowerLatinImpl(cp); }
 
 uint32_t toLowerCyrillic(const uint32_t cp) { return toLowerCyrillicImpl(cp); }
+
+uint32_t toLowerGreek(const uint32_t cp) { return toLowerGreekImpl(cp); }
 
 bool isLatinLetter(const uint32_t cp) {
   if ((cp >= 'A' && cp <= 'Z') || (cp >= 'a' && cp <= 'z')) {
@@ -67,7 +97,21 @@ bool isLatinLetter(const uint32_t cp) {
 
 bool isCyrillicLetter(const uint32_t cp) { return (cp >= 0x0400 && cp <= 0x052F); }
 
-bool isAlphabetic(const uint32_t cp) { return isLatinLetter(cp) || isCyrillicLetter(cp); }
+bool isGreekLetter(const uint32_t cp) {
+  switch (cp) {
+    case 0x0374:  // Greek numeral sign
+    case 0x0375:  // Greek lower numeral sign
+    case 0x037E:  // Greek question mark
+    case 0x0384:  // Greek tonos
+    case 0x0385:  // Greek dialytika tonos
+    case 0x0387:  // Greek ano teleia
+      return false;
+    default:
+      return (cp >= 0x0370 && cp <= 0x03FF);
+  }
+}
+
+bool isAlphabetic(const uint32_t cp) { return isLatinLetter(cp) || isCyrillicLetter(cp) || isGreekLetter(cp); }
 
 bool isPunctuation(const uint32_t cp) {
   switch (cp) {

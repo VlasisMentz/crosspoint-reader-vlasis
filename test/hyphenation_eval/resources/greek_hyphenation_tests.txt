@@ -1,0 +1,11 @@
+# Hyphenation Test Data
+#
+# Format: word | hyphenated_form | frequency_in_source
+# Hyphenation points are marked with '='
+#
+# Small smoke-test set for Greek (`el`) registration and basic break behavior.
+
+παράδειγμα|πα=ρά=δειγ=μα|10
+κεφάλαιο|κε=φά=λαιο|8
+θάλασσα|θά=λασ=σα|6
+ανθρώπου|αν=θρώ=που|4
